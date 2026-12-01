@@ -10,16 +10,13 @@ API REST em Java 17, Spring Boot e MySQL para o CRUD de pontos de coleta de um b
 
 ## Banco de dados
 
-A aplicação cria o banco `api_pontos_coleta` e a tabela `pontos_de_coleta` na primeira execução. Configure o usuário e a senha do MySQL por variáveis de ambiente `DB_USERNAME` e `DB_PASSWORD`. Os valores padrão são `root` e senha vazia. No Windows PowerShell, antes de iniciar:
+A aplicação cria o banco `api_pontos_coleta` e a tabela `pontos_de_coleta` na primeira execução. O usuário padrão é `root`; a senha vem da variável de ambiente `DB_PASSWORD`.
 
-```powershell
-$env:DB_USERNAME = "root"
-$env:DB_PASSWORD = "sua senha do MySQL"
-```
+No Windows, execute `.\iniciar-api.ps1`. O script solicita a senha em um prompt sem exibi-la e a mantém somente no processo enquanto a API estiver aberta. Também funciona pelo IntelliJ: configure `DB_USERNAME=root` e `DB_PASSWORD` nas variáveis de ambiente da configuração de execução, sem salvar a senha no código.
 
 ## Executar
 
-Abra o projeto no IntelliJ IDEA e execute `br.com.escola.ApisApplication`, ou use:
+Abra o projeto no IntelliJ IDEA e execute `br.com.escola.ApisApplication`, ou use o script acima. Se o Maven estiver disponível no terminal, também é possível usar:
 
 ```bash
 mvn spring-boot:run
