@@ -1,0 +1,20 @@
+meta {
+  name: Atualizar ponto
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/pontos-de-coleta/{{id}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nome": "Coleta Central",
+    "endereco": "Rua das Flores, 100",
+    "bairro": "Centro",
+    "materialAceito": "PLASTICO"
+  }
+}

@@ -1,47 +1,48 @@
 # API de Pontos de Coleta Seletiva
 
-API RESTful em Java 17 com Spring Boot para cadastrar pontos de coleta seletiva de um bairro.
+API REST em Java 17, Spring Boot e MySQL para o CRUD de pontos de coleta de um bairro.
+
+## Requisitos
+
+- Java 17 ou superior
+- MySQL Server em execução
+- Maven (ou Maven Wrapper, se adicionado pelo IntelliJ)
+
+## Banco de dados
+
+A aplicação cria o banco `api_pontos_coleta` e a tabela `pontos_de_coleta` na primeira execução. Configure o usuário e a senha do MySQL por variáveis de ambiente `DB_USERNAME` e `DB_PASSWORD`. Os valores padrão são `root` e senha vazia. No Windows PowerShell, antes de iniciar:
+
+```powershell
+$env:DB_USERNAME = "root"
+$env:DB_PASSWORD = "sua senha do MySQL"
+```
 
 ## Executar
 
-Requisitos: JDK 17+ e Maven.
+Abra o projeto no IntelliJ IDEA e execute `br.com.escola.ApisApplication`, ou use:
 
 ```bash
 mvn spring-boot:run
 ```
 
-A API inicia em `http://localhost:8080`.
+A API fica em `http://localhost:8082`. Swagger UI: `http://localhost:8082/swagger-ui.html`.
 
-## Campos
+## Campos e validações
 
-Todos os campos são obrigatórios:
-
-- `nome`: nome do ponto de coleta.
-- `endereco`: endereço do ponto.
-- `bairro`: bairro onde fica o ponto.
-- `materialAceito`: um material entre `PAPEL`, `PLASTICO`, `VIDRO` e `METAL`.
-
-Cada ponto registra somente um tipo de material.
+- `nome`: obrigatório, texto não vazio
+- `endereco`: obrigatório, texto não vazio
+- `bairro`: obrigatório, texto não vazio
+- `materialAceito`: obrigatório e deve ser `PAPEL`, `PLASTICO`, `VIDRO` ou `METAL`
+- `id`: gerado automaticamente pelo banco
 
 ## Rotas
 
-| Método | Rota | Ação |
-| --- | --- | --- |
-| `POST` | `/pontos-de-coleta` | Cadastra (`201`) |
-| `GET` | `/pontos-de-coleta` | Lista; aceita `?materialAceito=VIDRO` e `?bairro=Centro` |
-| `GET` | `/pontos-de-coleta/{id}` | Consulta pelo UUID |
-| `PUT` | `/pontos-de-coleta/{id}` | Substitui os campos |
-| `DELETE` | `/pontos-de-coleta/{id}` | Exclui (`204`) |
+| Método | Rota | Resposta |
+|---|---|---|
+| POST | `/pontos-de-coleta` | 201 Created |
+| GET | `/pontos-de-coleta` | 200 OK |
+| GET | `/pontos-de-coleta/{id}` | 200 OK; 404 se inexistente |
+| PUT | `/pontos-de-coleta/{id}` | 200 OK; 404 se inexistente |
+| DELETE | `/pontos-de-coleta/{id}` | 204 No Content; 404 se inexistente |
 
-Exemplo de cadastro:
-
-```json
-{
-  "nome": "Coleta Central",
-  "endereco": "Rua das Flores, 123",
-  "bairro": "Centro",
-  "materialAceito": "PAPEL"
-}
-```
-
-Os dados são mantidos em memória e reiniciados ao encerrar a aplicação. Identificadores inexistentes retornam `404`; dados inválidos retornam `400`.
+Dados inválidos retornam 400 Bad Request. Exemplos de requisições para Bruno ficam na pasta `bruno`.
